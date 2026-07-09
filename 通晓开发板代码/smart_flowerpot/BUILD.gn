@@ -1,0 +1,43 @@
+# Copyright (c) 2024 SmartFlowerPot Project
+# Licensed under the Apache License, Version 2.0 (the "License");
+
+import("//build/lite/config/component/lite_component.gni")
+
+static_library("smart_flowerpot") {
+    sources = [
+        "app/smart_flowerpot.c",
+        "driver/drv_soil_moisture.c",
+        "driver/drv_tds.c",
+        "driver/drv_water_level.c",
+        "driver/drv_water_pump.c",
+        "driver/drv_soil_motor.c",
+        "driver/drv_fert_pumps.c",
+        "driver/drv_temp_humi.c",
+        "driver/drv_soil_7in1.c",
+        "driver/drv_plant_light.c",
+        "driver/lcd.c",
+        "driver/gui_display.c",
+        "driver/drv_remote.c",
+    ]
+
+    include_dirs = [
+        "app",
+        "driver",
+        "//utils/native/lite/include",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//device/rockchip/rk2206/adapter/include",
+        "//third_party/musl/porting/liteos_m/kernel/include",
+        "//third_party/bounds_checking_function/include",
+        "//third_party/paho_mqtt/MQTTPacket/src",
+        "//third_party/paho_mqtt/MQTTClient-C/src",
+        "//third_party/lwip/src/include",
+        "//vendor/isoftstone/rk2206/samples/b16_wifi_pair",
+        "//foundation/communication/wifi_lite/interfaces/wifiservice",
+    ]
+
+    deps = [
+        "//device/rockchip/hardware:hardware",
+        "//kernel/liteos_m/kal/posix",
+        "//third_party/paho_mqtt:pahomqtt_static",
+    ]
+}
